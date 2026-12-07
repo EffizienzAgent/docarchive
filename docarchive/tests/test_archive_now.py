@@ -4,7 +4,7 @@ from unittest.mock import patch
 import frappe
 
 from docarchive import archive_now, run
-from docarchive.tests.factories import make_document_type, make_manager, make_outsider
+from docarchive.tests.factories import http_methods, make_document_type, make_manager, make_outsider
 from docarchive.tests.test_run import DOCUMENT, ArchiveRunTestCase
 
 QUEUE_ARGS = ("queue", "job_id", "deduplicate", "enqueue_after_commit", "now")
@@ -65,7 +65,7 @@ class TestArchiveNow(ArchiveRunTestCase):
 		self.assertEqual(self.puts(), [])
 
 	def test_post_only(self):
-		self.assertEqual(frappe.allowed_http_methods_for_whitelisted_func[archive_now.archive_now], ["POST"])
+		self.assertEqual(http_methods(archive_now.archive_now), {"POST"})
 
 	def test_ineligible_refused(self):
 		incomplete = self.document(counterparty_type=None, counterparty=None)
@@ -143,4 +143,4 @@ class TestArchiveNow(ArchiveRunTestCase):
 		frappe.set_user(make_outsider("archive-now-outsider@example.com"))
 		with self.assertRaises(frappe.PermissionError):
 			archive_now.retry(doc.name)
-		self.assertEqual(frappe.allowed_http_methods_for_whitelisted_func[archive_now.retry], ["POST"])
+		self.assertEqual(http_methods(archive_now.retry), {"POST"})

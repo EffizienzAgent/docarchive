@@ -6,6 +6,12 @@ import frappe
 from docarchive.permissions import MANAGER_ROLE
 
 
+def http_methods(fn):
+	"""HTTP methods a whitelisted function accepts. Frappe stores them as a list or tuple and adds QUERY
+	wherever GET is allowed, so tests compare sets."""
+	return set(frappe.allowed_http_methods_for_whitelisted_func[fn])
+
+
 def unique(prefix):
 	return f"{prefix}-{uuid.uuid4().hex[:8]}"
 

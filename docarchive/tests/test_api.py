@@ -10,6 +10,7 @@ from werkzeug.wrappers import Request
 from docarchive import api, locks
 from docarchive.permissions import INTEGRATION_ROLE, MANAGER_ROLE
 from docarchive.tests.factories import (
+	http_methods,
 	make_business_document,
 	make_document_type,
 	make_own_company,
@@ -66,7 +67,7 @@ class TestUploadApi(IntegrationTestCase):
 
 	def test_endpoint_is_post_only(self):
 		self.assertIn(api.upload_document, frappe.whitelisted)
-		self.assertEqual(frappe.allowed_http_methods_for_whitelisted_func[api.upload_document], ["POST"])
+		self.assertEqual(http_methods(api.upload_document), {"POST"})
 
 	def test_upload_creates_private_document(self):
 		data = pdf(b"create")

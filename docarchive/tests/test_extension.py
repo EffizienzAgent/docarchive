@@ -6,7 +6,7 @@ import frappe
 from frappe.utils import now_datetime
 
 from docarchive import extension, run, store
-from docarchive.tests.factories import make_manager, make_outsider
+from docarchive.tests.factories import http_methods, make_manager, make_outsider
 from docarchive.tests.test_archive_now import run_now
 from docarchive.tests.test_run import DOCUMENT, ArchiveRunTestCase
 
@@ -166,7 +166,7 @@ class TestManualExtension(ArchiveRunTestCase):
 
 	def test_mutating_endpoints_are_post_only(self):
 		for fn in (extension.extend, extension.extend_many, extension.preview, extension.options):
-			self.assertEqual(frappe.allowed_http_methods_for_whitelisted_func[fn], ["POST"])
+			self.assertEqual(http_methods(fn), {"POST"})
 
 	def test_count_ending(self):
 		doc = self.archived()
