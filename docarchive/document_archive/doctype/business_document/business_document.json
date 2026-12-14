@@ -468,14 +468,14 @@
   {
    "fieldname": "object_key",
    "fieldtype": "Data",
-   "length": 1024,
+   "length": 1000,
    "label": "Object Key",
    "read_only": 1
   },
   {
    "fieldname": "meta_key",
    "fieldtype": "Data",
-   "length": 1024,
+   "length": 1000,
    "label": "Meta Key",
    "read_only": 1
   },

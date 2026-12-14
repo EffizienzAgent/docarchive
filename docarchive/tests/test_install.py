@@ -24,6 +24,12 @@ class TestInstall(IntegrationTestCase):
 	def test_app_installed(self):
 		self.assertIn("docarchive", frappe.get_installed_apps())
 
+	def test_varchar_lengths_fit_existing_sites(self):
+		for doctype in frappe.get_all("DocType", filters={"module": "Document Archive"}, pluck="name"):
+			for field in frappe.get_meta(doctype).fields:
+				if "varchar" in frappe.db.type_map.get(field.fieldtype, ()):
+					self.assertLessEqual(frappe.utils.cint(field.length), 1000, f"{doctype}.{field.fieldname}")
+
 	def test_manager_role_created(self):
 		apply_defaults()
 		self.assertTrue(frappe.db.exists("Role", MANAGER_ROLE))
