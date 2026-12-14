@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.15.1](https://github.com/EffizienzAgent/docarchive/compare/v0.15.0...v0.15.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* store archive keys longer than 140 characters ([51d33fe](https://github.com/EffizienzAgent/docarchive/commit/51d33fe63cf0377d13d5c8d34099fd2397f7fec1))
+
 ## [0.15.0](https://github.com/EffizienzAgent/docarchive/compare/v0.14.0...v0.15.0) (2026-11-14)
 
 
