@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.15.2](https://github.com/EffizienzAgent/docarchive/compare/v0.15.1...v0.15.2) (2026-12-14)
+
+
+### Bug Fixes
+
+* keep archive key columns within the varchar limit ([34b17cb](https://github.com/EffizienzAgent/docarchive/commit/34b17cb0e6c6acb0b7bcbea8baf89d8df71f5716))
+
 ## [0.15.1](https://github.com/EffizienzAgent/docarchive/compare/v0.15.0...v0.15.1) (2026-12-14)
 
 
