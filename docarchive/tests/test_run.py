@@ -227,6 +227,14 @@ class TestArchiveDocument(ArchiveRunTestCase):
 			frappe.get_doc("File", {"file_url": doc.file}).get_content(),
 		)
 
+	def test_long_keys_are_stored_in_full(self):
+		doc = self.document(document_number="N" * 80)
+		self.assertEqual(self.archive(doc), "Archived")
+		doc.reload()
+		self.assertGreater(len(doc.meta_key), 140)
+		self.assertTrue(doc.object_key.endswith("N" * 80 + ".pdf"))
+		self.assertEqual(doc.meta_key, doc.object_key + ".meta.json")
+
 	def test_meta_json_content(self):
 		doc = self.document(source_system="Billing", source_party_id="7", archive_write=True)
 		self.archive(doc)
