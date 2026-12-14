@@ -6,7 +6,6 @@
 ### Bug Fixes
 
 * store archive keys longer than 140 characters ([51d33fe](https://github.com/EffizienzAgent/docarchive/commit/51d33fe63cf0377d13d5c8d34099fd2397f7fec1))
-* store archive keys longer than 140 characters ([a49b40e](https://github.com/EffizienzAgent/docarchive/commit/a49b40e13f8449824351b61abd91496ae4acb296))
 
 ## [0.15.0](https://github.com/EffizienzAgent/docarchive/compare/v0.14.0...v0.15.0) (2026-11-14)
 
